@@ -25,6 +25,11 @@ public class UpdateMechanicAction implements Action {
 		
 		Optional<MechanicDto> odto = mcs.findById(id);
 		
+		if(odto.isEmpty()) {
+			Console.println("Mechanic not found");
+			return;
+		}
+		
 		MechanicDto dto = odto.get();
 		
 		dto.name = name;

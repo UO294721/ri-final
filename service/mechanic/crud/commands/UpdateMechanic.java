@@ -31,8 +31,9 @@ public class UpdateMechanic implements Command<Void>{
 			MechanicRecord r = om.get();
 			BusinessChecks.hasVersion(dto.version, r.version);
 			
-			if(mg.findByNif(dto.nif).isPresent())
-				throw new BusinessException("The mechanic already exists");
+			Optional<MechanicRecord> existing = mg.findByNif(dto.nif);
+			if(existing.isPresent() && !existing.get().id.equals(dto.id))
+			    throw new BusinessException("NIF already in use by another mechanic");
 			
 			mg.update(MechanicDtoAssembler.toRecord(dto));
 			
