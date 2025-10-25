@@ -146,7 +146,8 @@ public class AddContract implements Command<ContractDto> {
 		
 		// A) Calculate average daily gross salary from last 12 months
 		double totalGrossSalary = lastPayrolls.stream()
-				.mapToDouble(p -> p.baseSalary)
+				.mapToDouble(p -> p.baseSalary + p.extraSalary +
+			            p.productivityEarning + p.trienniumEarning)
 				.sum();
 		double averageDailyGrossSalary = totalGrossSalary / 365.0;
 		

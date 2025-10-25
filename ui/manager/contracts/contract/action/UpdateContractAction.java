@@ -21,6 +21,11 @@ public class UpdateContractAction implements Action {
 	    ContractCrudService ccs = Factories.service.forContractCrudService();
 		Optional<ContractDto> odto = ccs.findById(id);
 		
+		if (odto.isEmpty()) {
+			Console.println("There is no contract with id " + id);
+			return;
+		}
+		
 		ContractDto dto = odto.get();
 		
 	    LocalDate endDate = askOptionalForDate("End date");

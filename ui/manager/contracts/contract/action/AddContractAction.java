@@ -47,7 +47,7 @@ public class AddContractAction implements Action {
 			ContractDto created = service.create(dto);
 			Console.println("Contract registered with ID: " + created.id);
 		} catch (BusinessException e) {
-			Console.println(e.getMessage());
+			Console.println("Error creating the contract");
 			return;
 		}
 	    
