@@ -14,6 +14,7 @@ import uo.ri.util.exception.BusinessException;
 import uo.ri.util.math.Rounds;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -75,6 +76,9 @@ public class AddInvoice implements Command<InvoiceDto> {
 		
         // 3. Convert DTO to Record and persist
         InvoiceRecord ir = InvoiceRecordAssembler.toRecord(dto);
+        ir.createdAt = LocalDateTime.now();
+        ir.updatedAt = LocalDateTime.now();
+        ir.entityState = "ENABLED";
         ig.add(ir);
 
         // Update DTO with generated number

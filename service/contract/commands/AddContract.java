@@ -20,6 +20,7 @@ import uo.ri.util.exception.BusinessChecks;
 import uo.ri.util.exception.BusinessException;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
@@ -109,6 +110,9 @@ public class AddContract implements Command<ContractDto> {
 			
 			// 9. Create and persist new contract
 			ContractRecord cr = ContractDtoAssembler.toRecord(dto);
+			cr.createdAt = LocalDateTime.now();
+			cr.updatedAt = LocalDateTime.now();
+			cr.entityState = "ENABLED";
 			cg.add(cr);
 			
 			// 10. Return fully populated DTO

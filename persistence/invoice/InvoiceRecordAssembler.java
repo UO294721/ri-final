@@ -19,9 +19,6 @@ public class InvoiceRecordAssembler {
         ir.amount = dto.amount;
         ir.state = dto.state;
         ir.version = dto.version;
-        ir.createdAt = LocalDateTime.now();
-        ir.updatedAt = LocalDateTime.now();
-        ir.entityState = "ENABLED";
         return ir;
     }
 

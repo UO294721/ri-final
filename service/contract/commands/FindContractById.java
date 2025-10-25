@@ -32,28 +32,24 @@ public class FindContractById implements Command<Optional<ContractDto>> {
 	
 	@Override
 	public Optional<ContractDto> execute(){
-		try {
-			Optional<ContractRecord> ocr = cg.findById(id);
-			
-			if( ocr.isEmpty())
-				return Optional.empty();
-			
-			ContractRecord cr = ocr.get();
-			
-			// Load related entities
-			Optional<MechanicRecord> mr = mg.findById(cr.mechanicId);
-			Optional<ContractTypeRecord> ctr = ctg.findById(cr.contractTypeId);
-			Optional<ProfessionalGroupRecord> pgr = pgg.findById(cr.professionalGroupId);
-			
-			if( mr.isEmpty() || ctr.isEmpty() || pgr.isEmpty() )
-				return Optional.empty();
-			
-			ContractDto dto = ContractDtoAssembler.toDto(cr, mr.get(), ctr.get(), pgr.get());
-			
-			return Optional.of(dto);
-			
-		} catch (PersistenceException e) {
-		}
-		return Optional.empty();
+		Optional<ContractRecord> ocr = cg.findById(id);
+		
+		if( ocr.isEmpty())
+			return Optional.empty();
+		
+		ContractRecord cr = ocr.get();
+		
+		// Load related entities
+		Optional<MechanicRecord> mr = mg.findById(cr.mechanicId);
+		Optional<ContractTypeRecord> ctr = ctg.findById(cr.contractTypeId);
+		Optional<ProfessionalGroupRecord> pgr = pgg.findById(cr.professionalGroupId);
+		
+		if( mr.isEmpty() || ctr.isEmpty() || pgr.isEmpty() )
+			return Optional.empty();
+		
+		ContractDto dto = ContractDtoAssembler.toDto(cr, mr.get(), ctr.get(), pgr.get());
+		
+		return Optional.of(dto);
+
 	}
 }

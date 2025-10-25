@@ -14,9 +14,6 @@ public class ContractTypeRecordAssembler {
         record.name = dto.name;
         record.compensationDays = dto.compensationDays;
         record.version = dto.version;
-        record.createdAt = LocalDateTime.now();
-        record.updatedAt = LocalDateTime.now();
-        record.entityState = "ENABLED";
         return record;
     }
 

@@ -31,10 +31,6 @@ public class ContractDtoAssembler {
 		cr.settlement = dto.settlement;
 		cr.state = dto.state != null ? dto.state : "IN_FORCE";
 		
-		cr.createdAt = LocalDateTime.now();
-		cr.updatedAt = LocalDateTime.now();
-		cr.entityState = "ENABLED";
-		
 		return cr;
 	}
 	

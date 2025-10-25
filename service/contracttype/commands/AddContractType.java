@@ -4,12 +4,14 @@ package uo.ri.cws.application.service.contracttype.commands;
 import uo.ri.conf.Factories;
 import uo.ri.cws.application.persistence.PersistenceException;
 import uo.ri.cws.application.persistence.contracttype.ContractTypeGateway;
+import uo.ri.cws.application.persistence.contracttype.ContractTypeGateway.ContractTypeRecord;
 import uo.ri.cws.application.persistence.contracttype.ContractTypeRecordAssembler;
 import uo.ri.cws.application.persistence.util.command.Command;
 import uo.ri.cws.application.service.contracttype.ContractTypeCrudService.ContractTypeDto;
 import uo.ri.util.assertion.ArgumentChecks;
 import uo.ri.util.exception.BusinessException;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class AddContractType implements Command<ContractTypeDto> {
@@ -37,9 +39,15 @@ public class AddContractType implements Command<ContractTypeDto> {
                 throw new BusinessException(
                         "A contract type with name '" + dto.name + "' already exists");
             }
-
+            
+            ContractTypeRecord record = ContractTypeRecordAssembler.toRecord(dto);
+            
+            record.createdAt = LocalDateTime.now();
+            record.updatedAt = LocalDateTime.now();
+            record.entityState = "ENABLED";
+            
             // Add to database
-            gateway.add(ContractTypeRecordAssembler.toRecord(dto));
+            gateway.add(record);
 
             return dto;
         } catch (PersistenceException e) {

@@ -19,6 +19,7 @@ public class ShowContractDetailsAction implements Action {
 		
 		if(!contract.isPresent()) {
 			Console.println("There is no contract with id " + id);
+			return;
 		}
 		
 		Printer.printContractDetails(contract.get());

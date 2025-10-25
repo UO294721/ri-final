@@ -78,7 +78,7 @@ public class InvoiceWorkOrderWorkOrderGatewayImpl implements InvoiceWorkOrderGat
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new PersistenceException(e);
         }
 
         return notInvoicedWorkOrders;
