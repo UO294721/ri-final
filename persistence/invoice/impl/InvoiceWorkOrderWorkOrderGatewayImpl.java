@@ -20,7 +20,6 @@ public class InvoiceWorkOrderWorkOrderGatewayImpl implements InvoiceWorkOrderGat
 
         try (PreparedStatement pst = connection
                 .prepareStatement(Queries.getSQLSentence("TINVOICES_ADD"))) {
-            ir.number = generateInvoiceNumber();
             pst.setString(1, ir.id);
             pst.setLong(2, ir.number);
             pst.setDate(3, Date.valueOf(ir.date));
@@ -36,24 +35,6 @@ public class InvoiceWorkOrderWorkOrderGatewayImpl implements InvoiceWorkOrderGat
             throw new PersistenceException(e);
         }
 
-    }
-
-    /*
-     * Generates next invoice number (not to be confused with the inner id)
-     */
-    private long generateInvoiceNumber() throws SQLException {
-        Connection connection = Jdbc.getCurrentConnection();
-
-        try (PreparedStatement pst = connection
-                .prepareStatement(Queries.getSQLSentence(
-                        "TINVOICES_FINDNEXTNUMBER"))) {
-            try (ResultSet rs = pst.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getLong(1) + 1;
-                }
-            }
-        }
-        return 1L; // Si no hay facturas previas, empezamos desde 1
     }
 
     @Override

@@ -5,6 +5,7 @@ import java.util.List;
 
 import uo.ri.conf.Factories;
 import uo.ri.cws.application.persistence.mechanic.MechanicGateway;
+import uo.ri.cws.application.persistence.mechanic.MechanicGateway.MechanicRecord;
 import uo.ri.cws.application.persistence.util.command.Command;
 import uo.ri.cws.application.service.mechanic.MechanicCrudService.MechanicDto;
 import uo.ri.cws.application.service.mechanic.crud.MechanicDtoAssembler;
@@ -15,13 +16,9 @@ public class ListAllMechanics implements Command<List<MechanicDto>> {
 
 	public List<MechanicDto> execute() {
 
-        List<MechanicDto> mechanicDtos = new ArrayList<>();
+        
+        return mg.findAll().stream().map(MechanicDtoAssembler::toDto).toList();
 
-        for(MechanicGateway.MechanicRecord mr : mg.findAll()) {
-            mechanicDtos.add(MechanicDtoAssembler.toDto(mr));
-        }
-
-        return mechanicDtos;
 
 	}
 	

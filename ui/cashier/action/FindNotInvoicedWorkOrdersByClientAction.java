@@ -1,7 +1,11 @@
 package uo.ri.cws.application.ui.cashier.action;
 
+import java.util.List;
+
 import uo.ri.conf.Factories;
 import uo.ri.cws.application.service.invoice.InvoicingService;
+import uo.ri.cws.application.service.invoice.InvoicingService.InvoicingWorkOrderDto;
+import uo.ri.cws.application.ui.util.Printer;
 import uo.ri.util.console.Console;
 import uo.ri.util.exception.BusinessException;
 import uo.ri.util.menu.Action;
@@ -23,7 +27,10 @@ public class FindNotInvoicedWorkOrdersByClientAction implements Action {
         Console.println("\nClient's not invoiced work orders\n");
 
         InvoicingService is = Factories.service.forCreateInvoiceService();
-        is.findNotInvoicedWorkOrdersByClientNif(nif);
+        List<InvoicingWorkOrderDto> dtoList = is.findNotInvoicedWorkOrdersByClientNif(nif);
+        
+        dtoList.forEach(dto -> Printer.printInvoicingWorkOrder(dto));
+        
     }
 
 }

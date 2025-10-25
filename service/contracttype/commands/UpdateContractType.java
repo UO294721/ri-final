@@ -33,6 +33,9 @@ public class UpdateContractType implements Command<Void> {
             // Find contract type
             Optional<ContractTypeRecord> record = gateway.findByName(dto.name);
             BusinessChecks.exists(record, "Contract type does not exist");
+            
+            BusinessChecks.hasVersion(record.get().version, dto.version,
+					"The contract type has been modified by another transaction");
 
             // Update only compensation days
             ContractTypeRecord toUpdate = record.get();

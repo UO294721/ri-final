@@ -16,6 +16,11 @@ public class ShowContractDetailsAction implements Action {
         String id = Console.readString("Contract id");
 		Optional<ContractDto> contract =
 				Factories.service.forContractCrudService().findById(id);
+		
+		if(!contract.isPresent()) {
+			Console.println("There is no contract with id " + id);
+		}
+		
 		Printer.printContractDetails(contract.get());
 
     }

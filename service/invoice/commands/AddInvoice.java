@@ -14,7 +14,6 @@ import uo.ri.util.exception.BusinessException;
 import uo.ri.util.math.Rounds;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -33,7 +32,6 @@ public class AddInvoice implements Command<InvoiceDto> {
         for(String s : workOrderIds) {
             ArgumentChecks.isNotNull(s);
             ArgumentChecks.isNotBlank(s);
-            ArgumentChecks.isNotEmpty(s);
         }
         // Initialize DTO fields
         dto.id = UUID.randomUUID().toString();
@@ -85,8 +83,6 @@ public class AddInvoice implements Command<InvoiceDto> {
         // 4. Update all work orders with invoice reference
         for(WorkOrderRecord r : workOrders) {
             r.invoiceId = dto.id;
-            r.state = "INVOICED";
-            r.updatedAt = LocalDateTime.now();
             wg.update(r);
         }
 

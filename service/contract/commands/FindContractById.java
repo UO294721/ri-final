@@ -41,11 +41,14 @@ public class FindContractById implements Command<Optional<ContractDto>> {
 			ContractRecord cr = ocr.get();
 			
 			// Load related entities
-			MechanicRecord mr = mg.findById(cr.mechanicId).orElseThrow();
-			ContractTypeRecord ctr = ctg.findById(cr.contractTypeId).orElseThrow();
-			ProfessionalGroupRecord pgr = pgg.findById(cr.professionalGroupId).orElseThrow();
+			Optional<MechanicRecord> mr = mg.findById(cr.mechanicId);
+			Optional<ContractTypeRecord> ctr = ctg.findById(cr.contractTypeId);
+			Optional<ProfessionalGroupRecord> pgr = pgg.findById(cr.professionalGroupId);
 			
-			ContractDto dto = ContractDtoAssembler.toDto(cr, mr, ctr, pgr);
+			if( mr.isEmpty() || ctr.isEmpty() || pgr.isEmpty() )
+				return Optional.empty();
+			
+			ContractDto dto = ContractDtoAssembler.toDto(cr, mr.get(), ctr.get(), pgr.get());
 			
 			return Optional.of(dto);
 			
